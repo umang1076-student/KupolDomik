@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             x:Class="KupolDomik.Views.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             BackgroundColor="#0F1B14"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,64,32,32" Spacing="20">
+
+            <Label Text="Регистрация" FontSize="26" FontAttributes="Bold" TextColor="#F2E9D8" HorizontalTextAlignment="Center" Margin="0,0,0,16" />
+
+            <Entry Placeholder="Имя" Text="{Binding FullName}"
+                   TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+            <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email"
+                   TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+            <Entry Placeholder="Пароль (минимум 6 символов)" Text="{Binding Password}" IsPassword="True"
+                   TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+                   TextColor="#E07070" FontSize="13" HorizontalTextAlignment="Center" />
+
+            <Button Text="Создать аккаунт" Command="{Binding RegisterCommand}"
+                    BackgroundColor="#3C8C4A" TextColor="White" HeightRequest="48" CornerRadius="8" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#9FB8A8" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             x:Class="KupolDomik.Views.UnitDetailPage"
+             x:DataType="vm:UnitDetailViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Детали">
+
+    <Grid RowDefinitions="Auto,*">
+        <Button Grid.Row="0" Text="← Назад в каталог"
+                Command="{Binding GoBackCommand}"
+                BackgroundColor="#1B2A22" TextColor="#F2E9D8" HeightRequest="40" CornerRadius="8"
+                FontSize="13" Margin="16,12,16,0" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0">
+                <Image Source="{Binding Unit.ImageUrl}" HeightRequest="260" Aspect="AspectFill" />
+
+                <VerticalStackLayout Padding="20" Spacing="12">
+                    <Label Text="{Binding Unit.Name}" FontSize="24" FontAttributes="Bold" TextColor="#F2E9D8" />
+                    <Label Text="{Binding Unit.Description}" FontSize="14" TextColor="#9FB8A8" />
+                    <Label Text="{Binding PriceDisplay}" FontSize="20" FontAttributes="Bold" TextColor="#C89B3C" />
+                    <Label Text="{Binding CapacityDisplay}" FontSize="13" TextColor="#6E8577" />
+
+                    <BoxView HeightRequest="1" Color="#1B2A22" Margin="0,8" />
+
+                    <Label Text="Дата заезда" FontSize="13" TextColor="#9FB8A8" />
+                    <DatePicker Date="{Binding CheckIn}" TextColor="#F2E9D8" BackgroundColor="#1B2A22" Format="dd.MM.yyyy" />
+
+                    <Label Text="Дата выезда" FontSize="13" TextColor="#9FB8A8" />
+                    <DatePicker Date="{Binding CheckOut}" TextColor="#F2E9D8" BackgroundColor="#1B2A22" Format="dd.MM.yyyy" />
+
+                    <Label Text="Гости" FontSize="13" TextColor="#9FB8A8" Margin="0,8,0,0" />
+                    <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                        <Button Text="−" Command="{Binding DecrementGuestsCommand}"
+                                BackgroundColor="#1B2A22" TextColor="#F2E9D8" WidthRequest="48" HeightRequest="48" CornerRadius="24" FontSize="20" />
+                        <Label Text="{Binding GuestsDisplay}" FontSize="22" TextColor="#F2E9D8" VerticalOptions="Center" WidthRequest="40" HorizontalTextAlignment="Center" />
+                        <Button Text="+" Command="{Binding IncrementGuestsCommand}"
+                                BackgroundColor="#1B2A22" TextColor="#F2E9D8" WidthRequest="48" HeightRequest="48" CornerRadius="24" FontSize="20" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" TextColor="#E07070" FontSize="13" HorizontalTextAlignment="Center" />
+
+                    <BoxView HeightRequest="1" Color="#1B2A22" Margin="0,12" />
+
+                    <Label Text="Итого" FontSize="13" TextColor="#9FB8A8" />
+                    <Label Text="{Binding TotalDisplay}" FontSize="28" FontAttributes="Bold" TextColor="#F2E9D8" />
+
+                    <Button Text="Забронировать" Command="{Binding BookCommand}"
+                            BackgroundColor="#3C8C4A" TextColor="White" HeightRequest="52" CornerRadius="10" FontSize="16" Margin="0,12,0,0" />
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#9FB8A8" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

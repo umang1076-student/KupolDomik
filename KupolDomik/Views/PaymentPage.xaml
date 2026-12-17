@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             x:Class="KupolDomik.Views.PaymentPage"
+             x:DataType="vm:PaymentViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Оплата">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="Оплата бронирования" FontSize="22" FontAttributes="Bold"
+                   TextColor="#F2E9D8" HorizontalTextAlignment="Center" Margin="0,0,0,8" />
+
+            <Frame BackgroundColor="#1B2A22" CornerRadius="12" Padding="20" HasShadow="False">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding UnitName}" FontSize="18" FontAttributes="Bold" TextColor="#F2E9D8" />
+                    <Label Text="{Binding DatesDisplay}" FontSize="13" TextColor="#9FB8A8" />
+                    <Label Text="{Binding NightsGuestsDisplay}" FontSize="13" TextColor="#9FB8A8" />
+                    <BoxView HeightRequest="1" Color="#0F1B14" Margin="0,6" />
+                    <Label Text="К оплате" FontSize="12" TextColor="#6E8577" />
+                    <Label Text="{Binding TotalDisplay}" FontSize="28" FontAttributes="Bold" TextColor="#C89B3C" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Способ оплаты" FontSize="13" TextColor="#9FB8A8" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="💳 Карта"
+                        Command="{Binding SelectCardCommand}"
+                        BackgroundColor="{Binding CardTabColor}" TextColor="White"
+                        HeightRequest="46" CornerRadius="10" FontSize="14" />
+                <Button Grid.Column="1" Text="📱 СБП"
+                        Command="{Binding SelectSbpCommand}"
+                        BackgroundColor="{Binding SbpTabColor}" TextColor="White"
+                        HeightRequest="46" CornerRadius="10" FontSize="14" />
+            </Grid>
+
+            <!-- Card form -->
+            <VerticalStackLayout IsVisible="{Binding IsCardSelected}" Spacing="10" Margin="0,8,0,0">
+                <Entry Placeholder="Номер карты (16 цифр)" Text="{Binding CardNumber}"
+                       Keyboard="Numeric" MaxLength="19"
+                       TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Entry Grid.Column="0" Placeholder="ММ/ГГ" Text="{Binding CardExpiry}"
+                           MaxLength="5" TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+                    <Entry Grid.Column="1" Placeholder="CVV" Text="{Binding CardCvv}"
+                           IsPassword="True" Keyboard="Numeric" MaxLength="3"
+                           TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+                </Grid>
+                <Entry Placeholder="Имя держателя (латиницей)" Text="{Binding CardHolder}"
+                       TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+            </VerticalStackLayout>
+
+            <!-- SBP form -->
+            <VerticalStackLayout IsVisible="{Binding IsSbpSelected}" Spacing="10" Margin="0,8,0,0">
+                <Button Text="📷 Сканировать QR"
+                        Command="{Binding ScanQrCommand}"
+                        BackgroundColor="#1B2A22" TextColor="#F2E9D8"
+                        HeightRequest="46" CornerRadius="10" FontSize="14" />
+
+                <Label Text="Номер телефона (10 цифр, без +7)" FontSize="12" TextColor="#9FB8A8" />
+                <Entry x:Name="SbpPhoneEntry"
+                       Placeholder="9991234567"
+                       Keyboard="Numeric"
+                       MaxLength="10"
+                       Text="{Binding SbpPhone}"
+                       TextColor="#F2E9D8" PlaceholderColor="#6E8577" BackgroundColor="#1B2A22" />
+
+                <Label Text="{Binding SbpPhonePreview}" FontSize="14" TextColor="#C89B3C" FontAttributes="Bold"
+                       IsVisible="{Binding HasSbpPhone}" />
+                <Label Text="{Binding SbpPhoneHint}" FontSize="11" TextColor="#6E8577" />
+
+                <Label Text="Отсканируйте QR-код в приложении банка, или введите 10 цифр номера вручную. Затем нажмите «Оплатить»."
+                       FontSize="12" TextColor="#6E8577" />
+            </VerticalStackLayout>
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+                   TextColor="#E07070" FontSize="13" HorizontalTextAlignment="Center" />
+
+            <Button Text="Оплатить" Command="{Binding PayCommand}"
+                    BackgroundColor="#3C8C4A" TextColor="White"
+                    HeightRequest="52" CornerRadius="10" FontSize="16" Margin="0,16,0,0" />
+            <Button Text="Отменить" Command="{Binding CancelCommand}"
+                    BackgroundColor="Transparent" TextColor="#9FB8A8" HeightRequest="44" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               Color="#9FB8A8" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

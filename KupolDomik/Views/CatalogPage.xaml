@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             xmlns:models="clr-namespace:KupolDomik.Models"
+             x:Class="KupolDomik.Views.CatalogPage"
+             x:Name="PageRoot"
+             x:DataType="vm:CatalogViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Каталог">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header: logo + company + tagline | buttons -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="16,12,16,8">
+            <Image Grid.Column="0"
+                   Source="logo.png"
+                   WidthRequest="64"
+                   HeightRequest="64"
+                   Aspect="AspectFit"
+                   VerticalOptions="Center" />
+
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                <Label Text="КуполДомик"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#F2E9D8" />
+                <Label Text="Бронирование глэмпинга в один клик"
+                       FontSize="11"
+                       TextColor="#9FB8A8" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                <Button Text="Мои брони" Command="{Binding GoToMyBookingsCommand}"
+                        BackgroundColor="#1B2A22" TextColor="#F2E9D8" CornerRadius="8"
+                        FontSize="12" Padding="10,6" HeightRequest="38" />
+                <Button Text="Профиль" Command="{Binding GoToProfileCommand}"
+                        BackgroundColor="#1B2A22" TextColor="#F2E9D8" CornerRadius="8"
+                        FontSize="12" Padding="10,6" HeightRequest="38" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <RefreshView Grid.Row="1" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Units}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:GlampingUnit">
+                        <Frame Margin="16,8" Padding="0" CornerRadius="12" BackgroundColor="#1B2A22" HasShadow="False">
+                            <Grid ColumnDefinitions="140,*">
+                                <Image Grid.Column="0"
+                                       Source="{Binding ImageUrl}"
+                                       Aspect="AspectFill"
+                                       HeightRequest="160"
+                                       WidthRequest="140" />
+                                <VerticalStackLayout Grid.Column="1" Padding="12" Spacing="6">
+                                    <Label Text="{Binding Name}" FontSize="17" FontAttributes="Bold" TextColor="#F2E9D8" />
+                                    <Label Text="{Binding Description}" FontSize="12" TextColor="#9FB8A8"
+                                           MaxLines="3" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding PricePerNight, StringFormat='{0:N0} ₽ / ночь'}"
+                                           FontSize="15" FontAttributes="Bold" TextColor="#C89B3C" />
+                                    <Label Text="{Binding Capacity, StringFormat='до {0} гостей'}"
+                                           FontSize="12" TextColor="#6E8577" />
+                                    <Button Text="Подробнее"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.OpenUnitCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#3C8C4A" TextColor="White"
+                                            FontSize="12" HeightRequest="36" CornerRadius="6"
+                                            HorizontalOptions="Start" Padding="16,0" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             x:Class="KupolDomik.Views.MyBookingsPage"
+             x:Name="PageRoot"
+             x:DataType="vm:MyBookingsViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Мои бронирования">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Button Grid.Row="0" Text="← Назад в каталог"
+                Command="{Binding GoBackCommand}"
+                BackgroundColor="#1B2A22" TextColor="#F2E9D8" HeightRequest="40" CornerRadius="8"
+                FontSize="13" Margin="16,12,16,0" />
+
+        <Label Grid.Row="1" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+               TextColor="#E07070" FontSize="12" HorizontalTextAlignment="Center" Margin="16,4,16,4" />
+
+        <RefreshView Grid.Row="2" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Items}">
+                <CollectionView.EmptyView>
+                    <Label Text="У вас пока нет бронирований" TextColor="#6E8577" FontSize="15"
+                           HorizontalOptions="Center" VerticalOptions="Center" Margin="0,80,0,0" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="16,8" Padding="16" CornerRadius="12" BackgroundColor="#1B2A22" HasShadow="False">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding UnitName}" FontSize="17" FontAttributes="Bold" TextColor="#F2E9D8" />
+                                <Label Text="{Binding Dates}" FontSize="13" TextColor="#9FB8A8" />
+                                <Label Text="{Binding Guests}" FontSize="12" TextColor="#6E8577" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0" Text="{Binding StatusText}" FontSize="13" FontAttributes="Bold"
+                                           TextColor="{Binding StatusColor}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding Total}" FontSize="15" FontAttributes="Bold" TextColor="#C89B3C" />
+                                </Grid>
+                                <Label Text="{Binding CancelHint}" FontSize="11" TextColor="#9FB8A8"
+                                       IsVisible="{Binding ShowHint}" />
+                                <Button Text="Отменить бронирование"
+                                        IsVisible="{Binding CanCancel}"
+                                        Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.CancelCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#B03A3A" TextColor="White"
+                                        FontSize="12" HeightRequest="34" CornerRadius="6"
+                                        HorizontalOptions="Start" Padding="12,0" Margin="0,6,0,0" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:KupolDomik.Views"
+       xmlns:admin="clr-namespace:KupolDomik.Views.Admin"
+       x:Class="KupolDomik.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#0F1B14"
+       Shell.ForegroundColor="#F2E9D8"
+       Shell.TitleColor="#F2E9D8">
+
+    <ShellItem Route="login">
+        <ShellContent ContentTemplate="{DataTemplate views:LoginPage}" />
+    </ShellItem>
+    <ShellItem Route="register">
+        <ShellContent ContentTemplate="{DataTemplate views:RegisterPage}" />
+    </ShellItem>
+    <ShellItem Route="catalog">
+        <ShellContent ContentTemplate="{DataTemplate views:CatalogPage}" />
+    </ShellItem>
+    <ShellItem Route="mybookings">
+        <ShellContent ContentTemplate="{DataTemplate views:MyBookingsPage}" />
+    </ShellItem>
+    <ShellItem Route="profile">
+        <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" />
+    </ShellItem>
+    <ShellItem Route="adminbookings">
+        <ShellContent ContentTemplate="{DataTemplate admin:AdminBookingsPage}" />
+    </ShellItem>
+    <ShellItem Route="adminunits">
+        <ShellContent ContentTemplate="{DataTemplate admin:AdminUnitsPage}" />
+    </ShellItem>
+    <ShellItem Route="admincalendar">
+        <ShellContent ContentTemplate="{DataTemplate admin:AdminCalendarPage}" />
+    </ShellItem>
+
+</Shell>

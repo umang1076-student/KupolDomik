@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             x:Class="KupolDomik.Views.ProfilePage"
+             x:Name="PageRoot"
+             x:DataType="vm:ProfileViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Профиль">
+
+    <Grid RowDefinitions="Auto,*">
+        <Button Grid.Row="0" Text="← Назад в каталог"
+                Command="{Binding GoBackCommand}"
+                BackgroundColor="#1B2A22" TextColor="#F2E9D8" HeightRequest="40" CornerRadius="8"
+                FontSize="13" Margin="16,12,16,0" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="16">
+                <Label Text="Профиль" FontSize="24" FontAttributes="Bold" TextColor="#F2E9D8" HorizontalTextAlignment="Center" Margin="0,16,0,16" />
+
+                <Frame BackgroundColor="#1B2A22" CornerRadius="12" Padding="20" HasShadow="False">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Имя" FontSize="12" TextColor="#6E8577" />
+                        <Label Text="{Binding FullName}" FontSize="17" TextColor="#F2E9D8" />
+
+                        <BoxView HeightRequest="1" Color="#0F1B14" />
+
+                        <Label Text="Email" FontSize="12" TextColor="#6E8577" />
+                        <Label Text="{Binding Email}" FontSize="17" TextColor="#F2E9D8" />
+
+                        <BoxView HeightRequest="1" Color="#0F1B14" />
+
+                        <Label Text="Роль" FontSize="12" TextColor="#6E8577" />
+                        <Label Text="{Binding RoleDisplay}" FontSize="17" TextColor="#F2E9D8" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button Text="Выйти" Command="{Binding LogoutCommand}"
+                        BackgroundColor="#B03A3A" TextColor="White" HeightRequest="48" CornerRadius="8" Margin="0,16,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             x:Class="KupolDomik.Views.QrScannerPage"
+             x:Name="PageRoot"
+             x:DataType="vm:QrScannerViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Сканирование QR">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+
+        <Label Grid.Row="0" Text="Наведите камеру на QR-код СБП"
+               TextColor="#F2E9D8" FontSize="16" HorizontalTextAlignment="Center"
+               Margin="0,12,0,12" />
+
+        <zxing:CameraBarcodeReaderView
+            Grid.Row="1"
+            x:Name="Scanner"
+            IsVisible="{OnPlatform Android=true, Default=false}"
+            BarcodesDetected="OnBarcodesDetected"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <VerticalStackLayout Grid.Row="1" IsVisible="{OnPlatform Android=false, Default=true}"
+                             VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
+            <Label Text="Сканер камеры доступен только на Android."
+                   TextColor="#9FB8A8" FontSize="14" HorizontalTextAlignment="Center" />
+            <Button Text="Симулировать QR (тест)"
+                    Command="{Binding SimulateScanCommand}"
+                    BackgroundColor="#3C8C4A" TextColor="White"
+                    HeightRequest="46" CornerRadius="10" />
+        </VerticalStackLayout>
+
+        <Button Grid.Row="2" Text="Отмена"
+                Command="{Binding CancelCommand}"
+                BackgroundColor="Transparent" TextColor="#9FB8A8"
+                HeightRequest="44" Margin="0,12,0,0" />
+    </Grid>
+</ContentPage>

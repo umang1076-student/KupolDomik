@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             x:Class="KupolDomik.Views.BookingPage"
+             x:DataType="vm:BookingViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Подтверждение">
+
+    <Grid RowDefinitions="Auto,*">
+        <Button Grid.Row="0" Text="← Назад в каталог" Command="{Binding GoBackCommand}"
+                BackgroundColor="#1B2A22" TextColor="#F2E9D8" HeightRequest="40" CornerRadius="8"
+                FontSize="13" Margin="16,12,16,0" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="16">
+                <Label Text="Подтверждение бронирования" FontSize="22" FontAttributes="Bold" TextColor="#F2E9D8" HorizontalTextAlignment="Center" Margin="0,0,0,16" />
+
+                <Frame BackgroundColor="#1B2A22" CornerRadius="12" Padding="20" HasShadow="False">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding Unit.Name}" FontSize="20" FontAttributes="Bold" TextColor="#F2E9D8" />
+                        <Label Text="{Binding Unit.Description}" FontSize="13" TextColor="#9FB8A8" MaxLines="3" LineBreakMode="TailTruncation" />
+
+                        <BoxView HeightRequest="1" Color="#0F1B14" Margin="0,6" />
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Даты:" TextColor="#6E8577" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding DatesDisplay}" TextColor="#F2E9D8" />
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Ночей:" TextColor="#6E8577" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding NightsDisplay}" TextColor="#F2E9D8" />
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Гостей:" TextColor="#6E8577" />
+                            <Label Grid.Row="2" Grid.Column="1" Text="{Binding GuestsDisplay}" TextColor="#F2E9D8" />
+
+                            <Label Grid.Row="3" Grid.Column="0" Text="Итого:" TextColor="#6E8577" />
+                            <Label Grid.Row="3" Grid.Column="1" Text="{Binding TotalDisplay}" TextColor="#C89B3C" FontAttributes="Bold" FontSize="17" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" TextColor="#E07070" FontSize="13" HorizontalTextAlignment="Center" />
+
+                <Button Text="Отправить бронирование" Command="{Binding ConfirmCommand}"
+                        BackgroundColor="#3C8C4A" TextColor="White" HeightRequest="52" CornerRadius="10" FontSize="16" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#9FB8A8" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

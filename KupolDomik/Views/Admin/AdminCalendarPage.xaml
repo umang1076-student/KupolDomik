@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             xmlns:models="clr-namespace:KupolDomik.Models"
+             x:Class="KupolDomik.Views.Admin.AdminCalendarPage"
+             x:Name="PageRoot"
+             x:DataType="vm:AdminCalendarViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Календарь">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" Padding="16">
+
+        <Button Grid.Row="0" Text="← Назад к бронированиям" Command="{Binding GoBackCommand}"
+                BackgroundColor="#1B2A22" TextColor="#F2E9D8" HeightRequest="40" CornerRadius="8"
+                FontSize="13" Margin="0,0,0,8" />
+
+        <Picker Grid.Row="1" Title="Выберите домик" ItemsSource="{Binding Units}"
+                SelectedItem="{Binding SelectedUnit}" ItemDisplayBinding="{Binding Name}"
+                TextColor="#F2E9D8" BackgroundColor="#1B2A22" Margin="0,0,0,8" />
+
+        <Label Grid.Row="2" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+               TextColor="#E07070" FontSize="12" HorizontalTextAlignment="Center" Margin="0,0,0,8" />
+
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,12">
+            <Button Grid.Column="0" Text="◀" Command="{Binding PrevMonthCommand}"
+                    BackgroundColor="#1B2A22" TextColor="#F2E9D8" WidthRequest="44" HeightRequest="44" CornerRadius="8" />
+            <Label Grid.Column="1" Text="{Binding MonthTitleRu}" FontSize="18" FontAttributes="Bold"
+                   TextColor="#F2E9D8" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="▶" Command="{Binding NextMonthCommand}"
+                    BackgroundColor="#1B2A22" TextColor="#F2E9D8" WidthRequest="44" HeightRequest="44" CornerRadius="8" />
+        </Grid>
+
+        <HorizontalStackLayout Grid.Row="4" Spacing="20" HorizontalOptions="Center" Margin="0,0,0,12">
+            <HorizontalStackLayout Spacing="6">
+                <BoxView WidthRequest="14" HeightRequest="14" Color="#3C8C4A" CornerRadius="3" VerticalOptions="Center" />
+                <Label Text="Доступно" TextColor="#9FB8A8" FontSize="12" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="6">
+                <BoxView WidthRequest="14" HeightRequest="14" Color="#B03A3A" CornerRadius="3" VerticalOptions="Center" />
+                <Label Text="Занято" TextColor="#9FB8A8" FontSize="12" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="5" ItemsSource="{Binding Days}">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="6" VerticalItemSpacing="6" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="0" CornerRadius="8" BackgroundColor="{Binding BackgroundColor}" HasShadow="False" HeightRequest="60">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="2">
+                            <Label Text="{Binding DayNumber}" TextColor="White" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding DayLabel}" TextColor="White" FontSize="10" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.ToggleDayCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

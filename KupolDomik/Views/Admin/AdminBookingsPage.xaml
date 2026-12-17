@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KupolDomik.ViewModels"
+             x:Class="KupolDomik.Views.Admin.AdminBookingsPage"
+             x:DataType="vm:AdminBookingsViewModel"
+             BackgroundColor="#0F1B14"
+             Title="Бронирования">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <HorizontalStackLayout Grid.Row="0" Padding="16,12" Spacing="10" HorizontalOptions="Center">
+            <Button Text="Домики" Command="{Binding GoToUnitsCommand}"
+                    BackgroundColor="#1B2A22" TextColor="#F2E9D8" CornerRadius="8" FontSize="13" Padding="12,8" />
+            <Button Text="Календарь" Command="{Binding GoToCalendarCommand}"
+                    BackgroundColor="#1B2A22" TextColor="#F2E9D8" CornerRadius="8" FontSize="13" Padding="12,8" />
+            <Button Text="Выйти" Command="{Binding LogoutCommand}"
+                    BackgroundColor="#B03A3A" TextColor="White" CornerRadius="8" FontSize="13" Padding="12,8" />
+        </HorizontalStackLayout>
+
+        <Label Grid.Row="1" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+               TextColor="#E07070" FontSize="12" HorizontalTextAlignment="Center" Margin="16,0,16,8" />
+
+        <RefreshView Grid.Row="2" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Items}">
+                <CollectionView.EmptyView>
+                    <Label Text="Нет бронирований" TextColor="#6E8577" FontSize="15"
+                           HorizontalOptions="Center" VerticalOptions="Center" Margin="0,80,0,0" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="16,8" Padding="16" CornerRadius="12" BackgroundColor="#1B2A22" HasShadow="False">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding UnitName}" FontSize="17" FontAttributes="Bold" TextColor="#F2E9D8" />
+                                <Label Text="{Binding ClientEmail}" FontSize="12" TextColor="#6E8577" />
+                                <Label Text="{Binding Dates}" FontSize="13" TextColor="#9FB8A8" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0" Text="{Binding StatusText}" FontSize="13" FontAttributes="Bold"
+                                           TextColor="{Binding StatusColor}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding Total}" FontSize="15" FontAttributes="Bold" TextColor="#C89B3C" />
+                                </Grid>
+                                <HorizontalStackLayout Spacing="10" Margin="0,8,0,0">
+                                    <Button Text="Подтвердить" IsVisible="{Binding CanConfirm}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminBookingsViewModel}}, Path=ConfirmCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#3C8C4A" TextColor="White" FontSize="12" HeightRequest="34" CornerRadius="6" Padding="12,0" />
+                                    <Button Text="Отменить" IsVisible="{Binding CanCancel}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminBookingsViewModel}}, Path=CancelCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#B03A3A" TextColor="White" FontSize="12" HeightRequest="34" CornerRadius="6" Padding="12,0" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
